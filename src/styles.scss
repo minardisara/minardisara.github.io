@@ -1,0 +1,76 @@
+/* Tema: cambia questi colori per personalizzare tutto il sito. */
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --muted: #5f5f66;
+  --border: #e6e3de;
+  --accent: #5b4bdb;
+  --accent-contrast: #ffffff;
+  --radius: 14px;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121214;
+    --surface: #1b1b1f;
+    --text: #f2f2f3;
+    --muted: #a3a3ab;
+    --border: #2c2c32;
+    --accent: #9d92ff;
+    --accent-contrast: #121214;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  background: var(--bg);
+  color: var(--text);
+}
+
+a { color: var(--accent); }
+h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); margin: 0 0 2rem; }
+
+.container { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+.section { padding: 5rem 0; border-top: 1px solid var(--border); }
+
+.eyebrow {
+  margin: 0; font-size: .85rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent);
+}
+
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 1.5rem;
+}
+
+.btn {
+  display: inline-block; padding: .7rem 1.3rem; border-radius: 999px;
+  border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 600;
+}
+.btn:hover { border-color: var(--accent); }
+.btn--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.tags li {
+  font-size: .82rem; padding: .2rem .65rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.badge { font-size: .75rem; font-weight: 600; color: var(--muted); }
+
+.chip {
+  font: inherit; font-size: .9rem; padding: .4rem 1rem; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--text); border: 1px solid var(--border);
+}
+.chip.is-active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

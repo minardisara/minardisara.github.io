@@ -1,0 +1,9 @@
+<app-nav [name]="data.profile.name" />
+<main>
+  <app-hero [profile]="data.profile" />
+  <app-about [paragraphs]="data.profile.about" [education]="data.education" [languages]="data.languages" />
+  <app-experience [items]="data.experience" />
+  <app-projects [items]="data.projects" />
+  <app-skills [groups]="data.skills" />
+  <app-contact [name]="data.profile.name" [links]="data.profile.links" />
+</main>
